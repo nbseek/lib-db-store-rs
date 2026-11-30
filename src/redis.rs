@@ -38,12 +38,15 @@ pub async fn init(block_num: Option<usize>) -> Result<()> {
 }
 
 pub fn redis_conn() -> &'static ConnectionManager {
-    REDIS.get().expect("Redis未初始化")
+    REDIS.get().expect("[常规]Redis未初始化")
 }
 
 pub fn redis_blocking_conn(index: usize) -> &'static ConnectionManager {
     REDIS_BLOCKING
         .get()
         .and_then(|v| v.get(index - 1))
-        .expect("Redis阻塞连接未初始化或索引越界")
+        .expect(&format!(
+            "[阻塞 {} ]Redis阻塞连接未初始化或索引越界",
+            index
+        ))
 }
