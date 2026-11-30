@@ -1,0 +1,17 @@
+/target
+
+# 操作系统生成的文件
+.DS_Store
+
+# IDE配置
+.vscode
+
+# 环境变量
+.env*
+·
+
+# 套接字通信文件
+*.sock
+
+# 缓存文件
+/cache
